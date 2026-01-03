@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<title>Signup</title>
+<script src="script.js"></script>
+
+<style>
+.signup-wrap{display:flex;gap:18px;align-items:flex-start}
+.signup-wrap img{width:48%;max-height:260px;object-fit:cover;border-radius:16px}
+.signup-form{width:52%}
+@media(max-width:720px){
+.signup-wrap{flex-direction:column}
+.signup-wrap img,.signup-form{width:100%}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="container">
+<nav>
+<div><b>PowerFit</b></div>
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+<ul id="menu">
+<li><a href="index.html">Home</a></li>
+<li><a href="subscription.html">Subscription</a></li>
+<li><a href="dashboard.html">Dashboard</a></li>
+<li><a href="help.html">Help</a></li>
+</ul>
+</nav>
+</div>
+</header>
+
+<main class="container">
+
+<h2>Create Account</h2>
+
+<div class="signup-wrap">
+
+<img src="https://media.istockphoto.com/id/1401862284/photo/asian-man-signing-up-for-gym-membership-with-caucasian-trainer-young-coach-behind-reception.jpg?s=612x612&w=0&k=20&c=_gOxj6sxV5VzaiFmTG1ghoRYf8WXRUxbW9gxeMTpbIA=">
+
+<div class="signup-form">
+<form onsubmit="event.preventDefault();sendData('/api/signup',{name:n.value,email:e.value},'m')">
+<input id="n" placeholder="Full name" required>
+<input id="e" type="email" placeholder="Email" required>
+<button class="btn" type="submit">Create Account</button>
+<div id="m" class="small"></div>
+</form>
+</div>
+
+</div>
+
+</main>
+
+<footer>
+<div class="container small">© 2026 PowerFit Gym</div>
+</footer>
+
+</body>
+</html>
